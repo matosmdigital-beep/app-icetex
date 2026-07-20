@@ -8,6 +8,35 @@ Wireframes en Figma: [App pago icetex](https://www.figma.com/design/SJWNpuAnuMR7
 
 Flujos cubiertos: sign up / login, perfil de usuario, dashboard, estado del crédito, medio de pago.
 
+## Stack
+
+HTML/CSS/JS plano + [Alpine.js](https://alpinejs.dev) (vía CDN) como PWA. Sin build tools ni frameworks pesados.
+
+## Estructura
+
+```
+index.html            Login
+signup.html            Crear cuenta
+dashboard.html          Inicio
+estado-credito.html      Estado del crédito
+medio-pago.html          Medio de pago
+perfil.html              Perfil usuario
+css/styles.css           Estilos compartidos
+js/app.js                Registro del service worker
+manifest.json, sw.js      Configuración PWA
+icons/icon.svg            Ícono de la app (placeholder, reemplazar por assets de Figma)
+```
+
+## Correr localmente
+
+El service worker requiere servir los archivos por HTTP (no funciona con `file://`). Cualquier servidor estático sirve, por ejemplo:
+
+```
+npx serve .
+```
+
+o la extensión "Live Server" de VS Code.
+
 ## Estado
 
-Proyecto en fase de planeación — aún sin stack técnico definido.
+Scaffold inicial creado — pantallas con estructura y datos de ejemplo, sin diseño final aplicado. Repo privado por ahora; se hará público cuando el proyecto esté listo para portafolio.

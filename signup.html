@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>App Icetex – Crear cuenta</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icons/icon.svg" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+  <div class="screen">
+    <header class="app-header">
+      <img src="./icons/icon.svg" alt="Icetex" />
+    </header>
+    <main class="app-main">
+      <h1>Crea tu cuenta</h1>
+      <p class="muted">Necesitamos algunos datos para verificar tu crédito con Icetex.</p>
+
+      <form x-data="{ nombre: '', cedula: '', correo: '' }" @submit.prevent="window.location.href = 'index.html'">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" type="text" x-model="nombre" required />
+
+        <label for="cedula">Número de cédula</label>
+        <input id="cedula" type="text" x-model="cedula" required />
+
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" type="email" x-model="correo" required />
+
+        <button type="submit" class="btn btn-primary">Continuar</button>
+      </form>
+      <a href="index.html" class="btn btn-secondary">Ya tengo cuenta</a>
+    </main>
+  </div>
+  <script src="./js/app.js"></script>
+</body>
+</html>
