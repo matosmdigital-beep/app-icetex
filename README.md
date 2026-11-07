@@ -10,7 +10,7 @@ Flujos cubiertos: sign up / login, perfil de usuario, dashboard, estado del cré
 
 ## Prototipo navegable
 
-`prototipo/index.html` es el prototipo navegable del flujo completo (ingreso, registro, inicio, estado del crédito, historial y pago de cuota o abono a capital), construido desde los wireframes HF v2 y los Styleguides del archivo de Figma [App Icetex](https://www.figma.com/design/Hhrvo9CzBq7loYFvrwYeSh/App-Icetex). Incluye ajustes de flujo y de accesibilidad (WCAG 2.1 AA), listados en el panel lateral del prototipo.
+`prototipo/index.html` es el prototipo navegable del flujo completo (ingreso, registro, inicio, estado del crédito, historial y pago de cuota o abono a capital), construido desde los wireframes HF v2 y los Styleguides del archivo de Figma [App Icetex](https://www.figma.com/design/Hhrvo9CzBq7loYFvrwYeSh/App-Icetex). Incluye ajustes de flujo y de accesibilidad (WCAG 2.1 AA), documentados en el reporte UX/UI del proyecto en Notion.
 
 Es un solo archivo autocontenido: se abre con doble clic, sin servidor.
 

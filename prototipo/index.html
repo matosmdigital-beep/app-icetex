@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: teléfono 390px centrado + panel de guía a la derecha (escritorio); en móvil la app ocupa toda la pantalla.
+/* Layout: teléfono 390px centrado (escritorio); en móvil la app ocupa toda la pantalla.
    Tokens tomados de la página "Styleguides" del Figma App Icetex (escala azul 100–900 y grises 500–900).
    Única apariencia clara, elegida a propósito: replica la app bancaria tal como está diseñada. */
 :root {
@@ -60,21 +60,11 @@ body {
   display: flex; flex-direction: column;
 }
 .app { flex: 1; overflow-y: auto; display: flex; flex-direction: column; min-height: 0; }
-.guide { flex: 1; max-width: 420px; min-width: 0; font-size: 14px; color: var(--text); }
-.guide h2 { font-size: 20px; margin: 4px 0 4px; text-wrap: balance; }
-.guide h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-2); margin: 24px 0 8px; }
-.guide p { margin: 0 0 8px; color: var(--text-2); }
-.guide ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
-.guide code { background: var(--surface); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; font-size: 13px; }
-.guide .jump { display: flex; flex-wrap: wrap; gap: 6px; }
-.guide .jump button { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: var(--r-pill); border: 1px solid var(--field-line); background: var(--surface); color: var(--text); cursor: pointer; min-height: 32px; }
-.guide .jump button:hover { border-color: var(--navy); }
 @media (max-width: 860px) {
   body { padding: 0; background: var(--app-bg); }
   .stage { display: block; }
   .phone { width: 100%; height: auto; min-height: 100vh; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
   .app { overflow: visible; }
-  .guide { max-width: none; padding: 24px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); border-top: 1px solid var(--line); background: var(--stage-bg); }
 }
 
 /* ---------- App ---------- */
@@ -279,56 +269,6 @@ dialog .stack-sm { gap: 8px; }
     </div>
   </div>
 
-  <aside class="guide" aria-labelledby="guide-title">
-    <h2 id="guide-title">Prototipo App Icetex</h2>
-    <p>Prototipo navegable del pago de cuotas del crédito ICETEX, construido desde los wireframes HF v2 y los Styleguides de Figma.</p>
-
-    <h3>Ir a un flujo</h3>
-    <div class="jump">
-      <button type="button" data-jump="ingreso">Ingreso</button>
-      <button type="button" data-jump="registro">Crear cuenta</button>
-      <button type="button" data-jump="inicio">Inicio</button>
-      <button type="button" data-jump="medio-pago" data-pay="cuota">Pagar cuota</button>
-      <button type="button" data-jump="abono">Abonar a capital</button>
-      <button type="button" data-jump="credito">Estado del crédito</button>
-      <button type="button" data-jump="reset">Reiniciar datos</button>
-    </div>
-
-    <h3>Casos para probar</h3>
-    <ul>
-      <li>Ingreso: cualquier usuario y contraseña. Contraseña <code>error</code> muestra "Problemas al ingresar".</li>
-      <li>Registro: número de identificación <code>0000000000</code> muestra "ID no encontrado".</li>
-      <li>Pago PSE: el banco "Banco de pruebas (rechaza)" simula un pago rechazado.</li>
-      <li>Después de pagar, Inicio, Estado del crédito e Historial se actualizan.</li>
-    </ul>
-
-    <h3>Ajustes de flujo</h3>
-    <ul>
-      <li>Se agregó una pantalla de ingreso: el archivo solo tenía registro y Face ID.</li>
-      <li>"Estás a un paso" ya no termina en "Salir de la app": lleva a crear contraseña con el enlace del correo, reenviar o corregir el correo.</li>
-      <li>Crear contraseña ya no ofrece Face ID ni Google como inicio de sesión; Face ID se ofrece como activación opcional después.</li>
-      <li>"Tap para incluir nueva tarjeta" ahora abre un formulario real. PSE tiene su pantalla de banco.</li>
-      <li>En la tarjeta, el botón dice "Continuar" (antes "Pagar"), porque aún falta confirmar.</li>
-      <li>Inicio ya no repite "Pagar cuota" dos veces; el segundo botón es "Abonar a capital".</li>
-      <li>"Cancelar" en el pago pide confirmación. Mientras se procesa no se puede cancelar, para evitar cobros dudosos.</li>
-      <li>Se agregaron el comprobante, el pago rechazado y el estado de cuota ya pagada.</li>
-      <li>El menú hamburguesa se mantiene en las pantallas principales por el modelo mental de los usuarios: repite las secciones de la barra inferior con su nombre completo y suma Cerrar sesión.</li>
-    </ul>
-
-    <h3>Ajustes de accesibilidad (WCAG 2.1 AA)</h3>
-    <ul>
-      <li>Texto gris #808080 → #555555, enlaces azules → azul 600, rojo → #B42318: todos pasan 4,5:1.</li>
-      <li>Etiquetas visibles en todos los campos (antes solo placeholder) y errores ligados al campo.</li>
-      <li>La barra inferior tiene texto, no solo íconos, y marca la sección actual.</li>
-      <li>Campos de 48 px y botones de 44–50 px de alto.</li>
-      <li>Medios de pago como grupo de opciones navegable con teclado y lector de pantalla.</li>
-      <li>El botón deshabilitado gris se cambió por un mensaje de error al continuar sin elegir.</li>
-      <li>El ícono de borrar tarjeta tiene nombre accesible y pide confirmación.</li>
-      <li>Cada cambio de pantalla mueve el foco al título y lo anuncia.</li>
-      <li>El menú hamburguesa tiene nombre accesible, se cierra con Escape, mantiene el foco dentro mientras está abierto y lo devuelve al botón al cerrar.</li>
-      <li>Ortografía: "has ingresado", "toca", "Apple ID", "Repetir contraseña".</li>
-    </ul>
-  </aside>
 </div>
 
 <dialog id="dlg" aria-labelledby="dlg-t" aria-describedby="dlg-d">
@@ -1320,13 +1260,6 @@ dialog .stack-sm { gap: 8px; }
     cur = screens[id] ? id : "ingreso";
     render(pendingFocus); pendingFocus = null;
   });
-
-  document.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => {
-    const j = b.dataset.jump;
-    if (j === "reset") { S = freshState(); toast("Datos del prototipo reiniciados."); go("inicio"); if (cur === "inicio") render(); return; }
-    if (b.dataset.pay === "cuota") return startCuotaPay();
-    go(j);
-  }));
 
   const first = location.hash.slice(1);
   cur = screens[first] ? first : "ingreso";
