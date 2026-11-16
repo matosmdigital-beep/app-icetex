@@ -855,17 +855,20 @@ dialog .stack-sm { gap: 8px; }
           <p class="error" id="m-e" hidden>${I.alert}<span>Elige un medio de pago para continuar.</span></p>
           <div class="stack-sm">
             <button class="btn btn-primary" type="submit">Continuar</button>
-            <button class="btn btn-text" type="button" data-cancel-pay>Cancelar pago</button>
+            <button class="btn btn-secondary" type="button" id="m-cancel" data-cancel-pay>Cancelar pago</button>
           </div>
         </form>
       </main>`,
     bind() {
       const f = document.getElementById("f-method"), err = document.getElementById("m-e");
-      f.addEventListener("change", () => { err.hidden = true; });
+      // Figma: "Cancelar pago" es Secundario en Medio de pago y Peligro en "Medio de pago · sin elegir"
+      const cancel = document.getElementById("m-cancel");
+      const setError = on => { err.hidden = !on; cancel.className = on ? "btn btn-danger-text" : "btn btn-secondary"; };
+      f.addEventListener("change", () => setError(false));
       f.addEventListener("submit", e => {
         e.preventDefault();
         const v = (f.querySelector("input[name=method]:checked") || {}).value;
-        if (!v) { err.hidden = false; f.querySelector("input[name=method]").focus(); return; }
+        if (!v) { setError(true); f.querySelector("input[name=method]").focus(); return; }
         S.pay.method = v;
         go(v === "pse" ? "pse" : "tarjeta");
       });
@@ -904,7 +907,7 @@ dialog .stack-sm { gap: 8px; }
           <button type="button" class="btn btn-secondary" data-go="nueva-tarjeta">${I.plus}Agregar tarjeta</button>
           <div class="stack-sm" style="margin-top:8px">
             ${list.length ? `<button class="btn btn-primary" type="submit">Continuar</button>` : ""}
-            <button class="btn btn-text" type="button" data-cancel-pay>Cancelar pago</button>
+            <button class="btn btn-danger-text" type="button" id="t-cancel" data-cancel-pay>Cancelar pago</button>
           </div>
         </form>
       </main>`;
@@ -914,6 +917,10 @@ dialog .stack-sm { gap: 8px; }
       f.addEventListener("change", e => { if (e.target.name === "card") S.pay.cardId = e.target.value; });
       f.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
         const c = S.cards.find(x => x.id === b.dataset.del);
+        // Figma: "Cancelar pago" es Peligro en Tarjeta de crédito y Secundario en "Tarjeta · eliminar"
+        const cancel = document.getElementById("t-cancel");
+        cancel.className = "btn btn-secondary";
+        dlg.addEventListener("close", () => { if (cancel.isConnected) cancel.className = "btn btn-danger-text"; }, { once: true });
         confirmDlg({ title: "¿Eliminar esta tarjeta?", text: `La tarjeta terminada en ${c.last4} dejará de aparecer en la app. Puedes agregarla de nuevo cuando quieras.`, ok: "Eliminar tarjeta", cancel: "No, conservarla",
           onOk: () => { S.cards = S.cards.filter(x => x.id !== c.id); if (c.main && S.cards[0]) S.cards[0].main = true; render(); toast("Tarjeta eliminada."); } });
       });
@@ -997,7 +1004,7 @@ dialog .stack-sm { gap: 8px; }
           </div>
           <div class="stack-sm">
             <button class="btn btn-primary" type="submit">Continuar</button>
-            <button class="btn btn-text" type="button" data-cancel-pay>Cancelar pago</button>
+            <button class="btn btn-danger-text" type="button" data-cancel-pay>Cancelar pago</button>
           </div>
         </form>
       </main>`,
@@ -1041,7 +1048,7 @@ dialog .stack-sm { gap: 8px; }
         <div class="stack-sm">
           <button class="btn btn-primary" type="button" data-go="procesando">Confirmar pago de ${fmt(S.pay.amount)}</button>
           <button class="btn btn-secondary" data-go="medio-pago">Cambiar medio de pago</button>
-          <button class="btn btn-text" type="button" data-cancel-pay>Cancelar pago</button>
+          <button class="btn btn-danger-text" type="button" data-cancel-pay>Cancelar pago</button>
         </div>
       </main>`
   };
