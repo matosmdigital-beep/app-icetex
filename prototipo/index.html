@@ -151,7 +151,9 @@ select.input { appearance: none; padding-right: 40px; background-image: url("dat
 .checks li { display: flex; gap: 8px; align-items: center; color: var(--text-2); }
 .checks li svg { width: 16px; height: 16px; }
 .checks li.met { color: var(--success); }
-.form { display: flex; flex-direction: column; gap: 24px; }
+.form { display: flex; flex-direction: column; gap: 24px; flex: 1 0 auto; }
+/* Ley de Fitts: las acciones del formulario van abajo, cerca del pulgar */
+.form > :last-child { margin-top: auto; }
 
 /* Stepper */
 .stepper { display: flex; flex-direction: column; gap: 8px; }
@@ -775,7 +777,7 @@ dialog .stack-sm { gap: 8px; }
           <p class="muted" style="margin:0 0 8px">Has pagado ${S.credit.paid} de ${S.credit.cuotas} cuotas (${pct()} %)</p>
           <div class="bar" role="progressbar" aria-label="Cuotas pagadas" aria-valuenow="${pct()}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct()}%"></span></div>
         </div>
-        <div class="stack-sm">
+        <div class="stack-sm" style="margin-top:auto">
           <button class="btn btn-primary" type="button" data-pay-cuota>Pagar cuota mensual · ${fmt(S.credit.cuota)}</button>
           <button class="btn btn-secondary" data-go="abono">Pagar un valor mayor</button>
         </div>
@@ -902,7 +904,7 @@ dialog .stack-sm { gap: 8px; }
               </div>`).join("")}
           </fieldset>` : ""}
           <button type="button" class="btn btn-secondary" data-go="nueva-tarjeta">${I.plus}Agregar tarjeta</button>
-          <div class="stack-sm" style="margin-top:8px">
+          <div class="stack-sm">
             ${list.length ? `<button class="btn btn-primary" type="submit">Continuar</button>` : ""}
             <button class="btn btn-danger-text" type="button" id="t-cancel" data-cancel-pay>Cancelar pago</button>
           </div>
@@ -1042,7 +1044,7 @@ dialog .stack-sm { gap: 8px; }
           <p class="muted" style="margin:0">${concept()}${S.pay.type === "cuota" ? ` · vence el ${fdate(dueDate(nextN()))}` : ""}</p>
         </div>
         <div class="stack">${detailCards()}</div>
-        <div class="stack-sm">
+        <div class="stack-sm" style="margin-top:auto">
           <button class="btn btn-primary" type="button" data-go="procesando">Confirmar pago de ${fmt(S.pay.amount)}</button>
           <button class="btn btn-secondary" data-go="medio-pago">Cambiar medio de pago</button>
           <button class="btn btn-danger-text" type="button" data-cancel-pay>Cancelar pago</button>
@@ -1091,7 +1093,7 @@ dialog .stack-sm { gap: 8px; }
           <p class="muted" style="margin:0">${r.type === "cuota" ? `Cuota ${r.n} de ${S.credit.cuotas} pagada` : "Abono a capital aplicado"}</p>
         </div>
         <div class="stack">${detailCards(r)}</div>
-        <div class="stack-sm">
+        <div class="stack-sm" style="margin-top:auto">
           <button class="btn btn-primary" data-go="comprobante">${I.receipt}Ver comprobante</button>
           <button class="btn btn-secondary" data-go="inicio">Volver al inicio</button>
         </div>
@@ -1120,7 +1122,7 @@ dialog .stack-sm { gap: 8px; }
           </dl>
           <div class="receipt pair" style="margin-top:4px"><div class="v" style="font-size:16px">Total pagado</div><div class="v r" style="font-size:20px">${fmt(r.amount)}</div></div>
         </section>
-        <div class="stack-sm">
+        <div class="stack-sm" style="margin-top:auto">
           <button class="btn btn-secondary" type="button" data-copy="${r.no}">${I.copy}Copiar número de comprobante</button>
           <button class="btn btn-primary" data-go="inicio">Volver al inicio</button>
         </div>
